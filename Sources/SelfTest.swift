@@ -29,6 +29,8 @@ enum SelfTest {
             swipe(e, (0.95, 0.1), (0.95, 0.8)); check("clamps at 1", h.lv == 1)
             swipe(e, (0.95, 0.7), (0.95, 0.1)); check("comes back down", h.lv < 0.1); check("captures balance", h.begun == h.ended && h.begun == 3) }
         do { let (e, h) = make(); e.setHeld(true); swipe(e, (0.95, 0.3), (0.95, 0.3)); check("resting a finger doesn't jump the level", h.lv == 0.5) }
+        do { let (e, h) = make(); e.setHeld(true); swipe(e, (0.85, 0.3), (0.85, 0.5)); check("side edges are forgiving", h.lv > 0.75)
+            swipe(e, (0.82, 0.3), (0.82, 0.5)); check("but the middle is still the middle", h.begun == 1) }
         do { let (e, h) = make(); e.setHeld(true); swipe(e, (0.5, 0.5), (0.95, 0.5)); check("touch starting in the middle is left alone", h.begun == 0) }
         do { let (e, h) = make(); e.setHeld(true); swipe(e, (0.05, 0.3), (0.05, 0.6)); check("an edge set to Off is left alone", h.begun == 0) }
         do { let (e, h) = make(); e.setHeld(true); swipe(e, (0.2, 0.05), (0.7, 0.05)); check("bottom steps forward", (8...10).contains(h.steps))
@@ -73,7 +75,7 @@ enum SelfTest {
             for i in 0...k {
                 let v = from + (to - from) * ease(i, k)
                 m.zone = .slider(e); m.levels[e] = v; m.message = (icon, "\(Int((v * 100).rounded()))", v)
-                m.finger = Contact(id: 1, x: e == .left ? 0.055 : 0.945, y: 0.18 + (v - 0.2) * Engine.travel); shot()
+                m.finger = Contact(id: 1, x: e == .left ? 0.08 : 0.92, y: 0.18 + (v - 0.2) * Engine.travel); shot()
             }
         }
         rest(8)
@@ -93,7 +95,7 @@ enum SelfTest {
     @MainActor static func render(_ path: String) {
         let m = Model(persist: false)
         m.levels = [.left: 0.6, .right: 0.77]; m.visible = true; m.zone = .slider(.right)
-        m.finger = Contact(id: 1, x: 0.945, y: 0.62); m.message = ("speaker.wave.2.fill", "77", 0.77)
+        m.finger = Contact(id: 1, x: 0.92, y: 0.62); m.message = ("speaker.wave.2.fill", "77", 0.77)
         png(OverlayView(m: m).background(Color(red: 0.25, green: 0.2, blue: 0.45)), path)
     }
 }
