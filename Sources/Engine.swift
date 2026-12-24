@@ -6,7 +6,7 @@ enum Zone: Equatable { case slider(Edge), button(Int) }
 
 /// Where the zones sit, in normalized trackpad coordinates (origin bottom-left).
 enum Layout {
-    static let side = 0.11, top = 0.19, bottom = 0.17, buttons = 5
+    static let side = 0.11, top = 0.19, bottom = 0.17, buttons = 3
     static func zone(x: Double, y: Double) -> Zone? {
         if y > 1 - top { return .button(min(buttons - 1, max(0, Int(x * Double(buttons))))) }
         if x < side { return .slider(.left) }

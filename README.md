@@ -9,7 +9,7 @@ Hold **fn** and the edges of your MacBook trackpad become controls. Let go and i
 | Right | Volume |
 | Left | Brightness |
 | Bottom | Scrub (← / → keys: video, text cursor, slides) |
-| Top | Previous · Play/Pause · Next · Screenshot · Desktop |
+| Top | Previous · Play/Pause · Next |
 
 Every edge and button can be changed in Settings, and the hold key can be right ⌘ or right ⌥ instead.
 Open the app again to get to Settings if the notch hides the menu bar icon.

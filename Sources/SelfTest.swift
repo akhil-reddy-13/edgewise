@@ -34,10 +34,10 @@ enum SelfTest {
         do { let (e, h) = make(); e.setHeld(true); swipe(e, (0.2, 0.05), (0.7, 0.05)); check("bottom steps forward", (8...10).contains(h.steps))
             swipe(e, (0.7, 0.05), (0.2, 0.05)); check("and back", h.steps == 0) }
         do { let (e, h) = make(); e.setHeld(true)
-            for i in 0..<5 { swipe(e, (0.1 + 0.2 * Double(i), 0.95), (0.1 + 0.2 * Double(i), 0.95)) }
-            check("five top buttons", h.pressed == [0, 1, 2, 3, 4])
-            swipe(e, (0.5, 0.95), (0.5, 0.4)); check("sliding off a button cancels", h.pressed.count == 5)
-            swipe(e, (0.5, 0.95), (0.5, 0.95), lift: false); e.setHeld(false); check("letting go of the key cancels", h.pressed.count == 5 && h.begun == h.ended) }
+            for x in [0.02, 0.32, 0.35, 0.65, 0.68, 0.98] { swipe(e, (x, 0.95), (x, 0.95)) }
+            check("three top buttons fill the strip", h.pressed == [0, 0, 1, 1, 2, 2])
+            swipe(e, (0.5, 0.95), (0.5, 0.4)); check("sliding off a button cancels", h.pressed.count == 6)
+            swipe(e, (0.5, 0.95), (0.5, 0.95), lift: false); e.setHeld(false); check("letting go of the key cancels", h.pressed.count == 6 && h.begun == h.ended) }
         return bad
     }
 

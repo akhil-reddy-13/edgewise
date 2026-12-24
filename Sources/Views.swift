@@ -49,8 +49,8 @@ struct PadView: View {
             glow(topColor, on, fill: a == .off ? 0.03 : on ? 0.55 : 0.13)
             if a != .off {
                 VStack(spacing: 2) {
-                    Image(systemName: a.icon).font(.system(size: 12, weight: .semibold))
-                    Text(a.title).font(.system(size: 8, weight: .medium)).lineLimit(1).minimumScaleFactor(0.7)
+                    Image(systemName: a.icon).font(.system(size: 16, weight: .semibold))
+                    Text(a.title).font(.system(size: 9, weight: .medium)).lineLimit(1).minimumScaleFactor(0.7)
                 }.foregroundStyle(.white).padding(.horizontal, 2)
             }
         }

@@ -34,7 +34,7 @@ enum LiveTest {
         setvbuf(stdout, nil, _IOLBF, 0)
         m.trackpad.ignoreHardware = true; m.input.ignoreHardware = true
         m.sliders = [.left: .brightness, .right: .volume, .bottom: .scrub]
-        m.buttons = [.previous, .playPause, .next, .screenshot, .mute]
+        m.buttons = [.previous, .playPause, .next]
         let mask: CGEventMask = 1 << CGEventType.keyDown.rawValue | 1 << CGEventType.keyUp.rawValue | 1 << 14
         guard AXIsProcessTrusted(), m.input.hasTap,
               let tap = CGEvent.tapCreate(tap: .cgSessionEventTap, place: .headInsertEventTap, options: .defaultTap, eventsOfInterest: mask, callback: { _, type, e, _ in
@@ -66,9 +66,9 @@ enum LiveTest {
         check("brightness moved", abs((Brightness.get() ?? 0) - b0) > 0.05, "\(b0) → \(Brightness.get() ?? -1)")
         swipe(m, (0.3, 0.05), (0.6, 0.05)); spin(0.1)
         check("bottom sends right arrows", caught.count >= 4 && caught.allSatisfy { $0 == "key124" }, "\(caught)"); caught = []
-        for x in [0.1, 0.3, 0.5, 0.7] { swipe(m, (x, 0.95), (x, 0.95)) }
-        spin(0.1); check("top buttons send their keys", caught == ["media18", "media16", "media17", "key21"], "\(caught)"); caught = []
-        let m0 = Volume.muted; swipe(m, (0.9, 0.95), (0.9, 0.95)); check("mute toggles", Volume.muted != m0)
+        for x in [0.15, 0.5, 0.85] { swipe(m, (x, 0.95), (x, 0.95)) }
+        spin(0.1); check("top buttons send their keys", caught == ["media18", "media16", "media17"], "\(caught)"); caught = []
+        m.buttons[2] = .mute; let m0 = Volume.muted; swipe(m, (0.85, 0.95), (0.85, 0.95)); check("mute toggles", Volume.muted != m0)
         check("still armed after sending keys", m.engine.held)
         key(63, false, [], modifier: true); check("letting go disarms", !m.engine.held && !m.visible)
 
