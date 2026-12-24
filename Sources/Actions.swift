@@ -6,7 +6,7 @@ enum SliderAction: String, CaseIterable, Identifiable {
     var id: String { rawValue }
     var title: String {
         switch self {
-        case .volume: "Volume"; case .brightness: "Brightness"; case .scrub: "Scrub (arrow keys)"
+        case .volume: "Volume"; case .brightness: "Brightness"; case .scrub: "Scrub ← →"
         case .tabs: "Switch tabs"; case .zoom: "Zoom"; case .undo: "Undo / Redo"; case .off: "Off"
         }
     }
