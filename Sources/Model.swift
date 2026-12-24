@@ -9,7 +9,7 @@ final class Model: ObservableObject, EngineHost {
     @Published var sliders: [Edge: SliderAction] = [.left: .brightness, .right: .volume, .bottom: .scrub] { didSet { save() } }
     @Published var buttons: [ButtonAction] = [.previous, .playPause, .next, .screenshot, .showDesktop] { didSet { save() } }
     @Published var trigger = Trigger.fn { didSet { input.trigger = trigger; save() } }
-    @Published var haptics = true { didSet { save() } }
+    @Published var haptics = false { didSet { save() } }
     @Published var showPad = true { didSet { save() } }
     @Published var paused = false { didSet { if paused { engine.setHeld(false); refresh() } } }
 
