@@ -57,6 +57,39 @@ enum SelfTest {
         guard let c = r.cgImage, let d = NSBitmapImageRep(cgImage: c).representation(using: .png, properties: [:]) else { return }
         try? d.write(to: URL(fileURLWithPath: path))
     }
+    /// `--frames <dir>`: the README animation, 20 fps, drawn with the app's real overlay.
+    @MainActor static func frames(_ dir: String) {
+        let m = Model(persist: false)
+        m.levels = [.left: 0.55, .right: 0.4]; m.visible = true
+        var n = 0
+        func shot() {
+            png(OverlayView(m: m).background(LinearGradient(colors: [Color(red: 0.16, green: 0.13, blue: 0.34), Color(red: 0.42, green: 0.25, blue: 0.5)], startPoint: .top, endPoint: .bottom)),
+                String(format: "%@/f%03d.png", dir, n)); n += 1
+        }
+        func rest(_ k: Int) { m.zone = nil; m.hover = nil; m.finger = nil; m.message = nil; for _ in 0..<k { shot() } }
+        func ease(_ i: Int, _ k: Int) -> Double { let t = Double(i) / Double(k); return t * t * (3 - 2 * t) }
+        func slide(_ e: Edge, _ icon: String, _ from: Double, _ to: Double) {
+            let k = 24
+            for i in 0...k {
+                let v = from + (to - from) * ease(i, k)
+                m.zone = .slider(e); m.levels[e] = v; m.message = (icon, "\(Int((v * 100).rounded()))", v)
+                m.finger = Contact(id: 1, x: e == .left ? 0.055 : 0.945, y: 0.18 + (v - 0.2) * Engine.travel); shot()
+            }
+        }
+        rest(8)
+        slide(.right, "speaker.wave.2.fill", 0.4, 0.85); rest(6)
+        slide(.left, "sun.max.fill", 0.55, 0.9); rest(6)
+        for i in 0...24 {
+            m.zone = .slider(.bottom); m.finger = Contact(id: 1, x: 0.25 + 0.5 * ease(i, 24), y: 0.085)
+            m.message = ("arrow.left.and.right", "Forward", nil); shot()
+        }
+        rest(6)
+        for (b, a) in [(1, ButtonAction.playPause), (2, .next)] {
+            m.zone = .button(b); m.hover = b; m.finger = Contact(id: 1, x: (Double(b) + 0.5) / 3, y: 0.905); for _ in 0..<6 { shot() }
+            m.finger = nil; m.message = (a.icon, a.title, nil); for _ in 0..<12 { shot() }
+            rest(4)
+        }
+    }
     @MainActor static func render(_ path: String) {
         let m = Model(persist: false)
         m.levels = [.left: 0.6, .right: 0.77]; m.visible = true; m.zone = .slider(.right)

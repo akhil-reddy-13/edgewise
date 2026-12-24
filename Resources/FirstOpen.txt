@@ -1,0 +1,18 @@
+EDGEWISE: FIRST TIME SETUP
+
+1. Drag Edgewise into the Applications folder.
+
+2. Open it. macOS will say it can't verify the app, because it isn't
+   notarized by Apple (that needs a paid developer account).
+   Click Done (not Move to Trash).
+
+3. Open System Settings > Privacy & Security, scroll down to
+   "Edgewise was blocked", click Open Anyway, and confirm.
+   You only do this once.
+
+4. In the Edgewise window, click Open Settings and turn on Edgewise
+   under Accessibility.
+
+5. Hold fn and slide a finger along an edge of your trackpad.
+
+Source code and help: https://github.com/akhil-reddy-13/edgewise
